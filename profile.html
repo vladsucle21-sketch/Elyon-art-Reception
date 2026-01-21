@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Profil — Elyonart</title>
+
+  <!-- Font Awesome (icônes) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Ton style global -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Styles spécifiques à la page (tu peux coller ces règles dans style.css si tu préfères) -->
+  <style>
+    .profile-page { padding: 40px 20px; max-width: 1000px; margin: 0 auto; }
+    .profile-card { display: flex; gap: 30px; align-items: flex-start; background:#fff; padding:24px; border-radius:12px; box-shadow:0 8px 30px rgba(0,0,0,0.06); }
+    .profile-avatar { width: 180px; flex-shrink:0; text-align:center; }
+    .profile-avatar img { width: 140px; height:140px; object-fit:cover; border-radius:50%; border:6px solid #f5f5f5; box-shadow:0 6px 18px rgba(0,0,0,0.08); }
+    .avatar-actions { margin-top:12px; display:flex; gap:8px; justify-content:center; }
+    .profile-info { flex:1; }
+    .profile-info h2 { margin:0 0 6px; font-size:1.6rem; }
+    .profile-meta { color:#666; margin-bottom:12px; }
+    .profile-bio { background:#fafafa; padding:12px; border-radius:8px; color:#444; }
+    .profile-actions { margin-top:16px; display:flex; gap:12px; flex-wrap:wrap; }
+
+    /* form d'édition */
+    .edit-form { margin-top:14px; display:none; gap:12px; }
+    .edit-form input, .edit-form textarea {
+      width: 100%; padding:10px 12px; border-radius:8px; border:1px solid #e6e6e6; font-size:1rem;
+    }
+    .edit-row { display:flex; gap:12px; }
+    .edit-row > * { flex:1; }
+
+    .btn { display:inline-block; padding:10px 16px; border-radius:8px; text-decoration:none; cursor:pointer; }
+    .btn-primary { background:#ff6fa8; color:#fff; border:none; }
+    .btn-ghost { background:transparent; color:#333; border:1px solid #ddd; }
+
+    .small { font-size:0.9rem; color:#666; }
+
+    @media (max-width: 720px) {
+      .profile-card { flex-direction: column; align-items: center; text-align:center; }
+      .profile-avatar { width:100%; }
+      .profile-avatar img { margin:0 auto; }
+      .profile-info { width:100%; }
+      .edit-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- header: copie ton header existant ici ou inclus via include -->
+  <header>
+    <header>
+  <div class="header-container">
+    <div class="logo">
+      <img src="assets/images/logo.jpeg" alt="Elyon'art Reception Logo" />
+    </div>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="about.html">À propos</a></li>
+      </ul>
+    </nav>
+
+      <div class="header-icons">
+  <a href="#" class="search-btn"><i class="fas fa-search"></i></a>
+  <a href="profile.html"><i class="fas fa-user"></i></a>
+  
+  <a href="#" id="cartbtn" class="icon-link">
+    <i class="fas fa-shopping-cart"></i>
+    <span class="cart-count" id="cart-count">0</span>
+  </a>
+</div>
+
+    <div class="menu-toggle">
+      <i class="fas fa-bars"></i>
+    </div>
+  </div>
+</header>
+
+
+
+  <main class="profile-page">
+    <div class="profile-card" id="profileCard">
+      <div class="profile-avatar">
+        <img src="assets/images/avatar.JPG" alt="Avatar" id="avatarImg">
+        <div class="avatar-actions">
+          <label class="btn btn-ghost">
+            <i class="fas fa-upload"></i>&nbsp;Changer
+            <input type="file" id="avatarInput" accept="image/*" style="display:none">
+          </label>
+          <button class="btn btn-ghost" id="removeAvatarBtn" title="Supprimer avatar"><i class="fas fa-trash"></i></button>
+        </div>
+        <p class="small" style="margin-top:8px">Taille max recommandée : 2MB</p>
+      </div>
+
+      <div class="profile-info">
+        <h2 id="displayName">Utilisateur</h2>
+        <div class="profile-meta small" id="displayContact">email@example.com • +229 00 00 00 00</div>
+
+        <div class="profile-bio" id="displayBio">Bio courte — décris-toi en quelques mots.</div>
+
+        <div class="profile-actions">
+          <button class="btn btn-primary" id="editBtn"><i class="fas fa-pen"></i>&nbsp;Modifier le profil</button>
+          <button class="btn btn-ghost" id="logoutBtn"><i class="fas fa-sign-out-alt"></i>&nbsp;Se déconnecter</button>
+        </div>
+
+        <!-- Formulaire d'édition -->
+        <form class="edit-form" id="editForm">
+          <div class="edit-row">
+            <input type="text" id="inputName" placeholder="Nom complet">
+            <input type="email" id="inputEmail" placeholder="Email">
+          </div>
+          <div class="edit-row">
+            <input type="text" id="inputPhone" placeholder="Téléphone (ex: +229...)">
+          </div>
+          <textarea id="inputBio" rows="4" placeholder="Ta courte présentation"></textarea>
+          <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" id="saveBtn">Enregistrer</button>
+            <button type="button" class="btn btn-ghost" id="cancelBtn">Annuler</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- footer -->
+  <footer class="footer">
+  <div class="footer-container">
+    
+    <div class="footer-logo">
+      <img src="assets/images/logo.jpeg" alt="Elyonart Reception Logo" />
+      <p>Rendons chaque fête mémorable ✨</p>
+    </div>
+
+    <ul class="footer-social">
+      <li><a href="https://wa.me/+22991556303" target="_blank"><i class="fab fa-whatsapp"></i></a></li>
+      <li><a href="https://www.instagram.com/vlad__sucle?igsh=MXB6YnI2djFtbnduYQ%3D%3D&utm_source=qr" target="_blank"><i class="fab fa-instagram"></i></a></li>
+      <li><a href="https://facebook.com/toncompte" target="_blank"><i class="fab fa-facebook"></i></a></li>
+      <li><a href="mailto:vladsucle21@gmail.com"><i class="fas fa-envelope"></i></a></li>
+      <li><a href="tel:+22991556303"><i class="fas fa-phone"></i></a></li>
+    </ul>
+
+  </div>
+
+  <p class="footer-copy">©️ 2025 Elyonart Reception — Tous droits réservés.</p>
+
+  </footer>
+
+<script>
+/* JS: sauvegarde localStorage + upload avatar (dataURL) */
+const KEY = 'elyon_profile_v1';
+
+const defaultProfile = {
+  name: 'Utilisateur',
+  email: 'email@example.com',
+  phone: '+229 00 00 00 00',
+  bio: 'Bio courte — décris-toi en quelques mots.',
+  avatar: '' // dataURL
+};
+
+const avatarImg = document.getElementById('avatarImg');
+const avatarInput = document.getElementById('avatarInput');
+const removeAvatarBtn = document.getElementById('removeAvatarBtn');
+
+const displayName = document.getElementById('displayName');
+const displayContact = document.getElementById('displayContact');
+const displayBio = document.getElementById('displayBio');
+
+const editBtn = document.getElementById('editBtn');
+const logoutBtn = document.getElementById('logoutBtn');
+const editForm = document.getElementById('editForm');
+const inputName = document.getElementById('inputName');
+const inputEmail = document.getElementById('inputEmail');
+const inputPhone = document.getElementById('inputPhone');
+const inputBio = document.getElementById('inputBio');
+const saveBtn = document.getElementById('saveBtn');
+const cancelBtn = document.getElementById('cancelBtn');
+
+function loadProfile() {
+  const raw = localStorage.getItem(KEY);
+  const profile = raw ? JSON.parse(raw) : defaultProfile;
+  displayName.textContent = profile.name || defaultProfile.name;
+  displayContact.textContent = `${profile.email || defaultProfile.email} • ${profile.phone || defaultProfile.phone}`;
+  displayBio.textContent = profile.bio || defaultProfile.bio;
+  if (profile.avatar) {
+    avatarImg.src = profile.avatar;
+  } else {
+    avatarImg.src = 'assets/images/default-avatar.png';
+  }
+  // remplir formulaire
+  inputName.value = profile.name || '';
+  inputEmail.value = profile.email || '';
+  inputPhone.value = profile.phone || '';
+  inputBio.value = profile.bio || '';
+}
+
+function saveProfileToStorage(profile) {
+  localStorage.setItem(KEY, JSON.stringify(profile));
+  loadProfile();
+  toggleEdit(false);
+}
+
+function toggleEdit(show=true) {
+  editForm.style.display = show ? 'block' : 'none';
+  editBtn.style.display = show ? 'none' : 'inline-block';
+}
+
+editBtn.addEventListener('click', ()=> toggleEdit(true));
+cancelBtn.addEventListener('click', ()=> toggleEdit(false));
+
+saveBtn.addEventListener('click', ()=>{
+  const profile = {
+    name: inputName.value.trim() || defaultProfile.name,
+    email: inputEmail.value.trim() || defaultProfile.email,
+    phone: inputPhone.value.trim() || defaultProfile.phone,
+    bio: inputBio.value.trim() || defaultProfile.bio,
+    avatar: avatarImg.src && !avatarImg.src.includes('default-avatar.png') ? avatarImg.src : ''
+  };
+  saveProfileToStorage(profile);
+});
+
+// avatar upload
+avatarInput.addEventListener('change', (e)=>{
+  const file = e.target.files[0];
+  if (!file) return;
+  if (file.size > 2 * 1024 * 1024) { alert('Image trop lourde (max 2MB)'); return; }
+  const reader = new FileReader();
+  reader.onload = ()=> {
+    avatarImg.src = reader.result;
+    // save current profile with new avatar
+    const raw = localStorage.getItem(KEY);
+    const profile = raw ? JSON.parse(raw) : defaultProfile;
+    profile.avatar = reader.result;
+    saveProfileToStorage(profile);
+  };
+  reader.readAsDataURL(file);
+});
+
+removeAvatarBtn.addEventListener('click', ()=>{
+  const raw = localStorage.getItem(KEY);
+  const profile = raw ? JSON.parse(raw) : defaultProfile;
+  profile.avatar = '';
+  saveProfileToStorage(profile);
+});
+
+// logout / reset
+logoutBtn.addEventListener('click', ()=>{
+  if (!confirm('Supprimer les données du profil localement ?')) return;
+  localStorage.removeItem(KEY);
+  loadProfile();
+});
+
+// init
+loadProfile();
+</script>
+
+</body>
+</html>

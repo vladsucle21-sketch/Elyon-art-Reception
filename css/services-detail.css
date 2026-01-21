@@ -1,0 +1,246 @@
+.service-detail {
+    padding: 60px 10%;
+    text-align: center;
+}
+
+.service-title {
+    font-size: 2.4rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.service-description {
+    max-width: 800px;
+    margin: 0 auto 40px auto;
+    line-height: 1.7;
+}
+
+.section-subtitle {
+    margin-top: 40px;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.gallery img {
+    width: 100%;
+    border-radius: 10px;
+    object-fit: cover;
+    transition: transform .3s ease;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);
+}
+
+.cta-box {
+    margin-top: 50px;
+    padding: 25px;
+    background: #f4f4f4;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.cta-box .btn {
+    margin-top: 15px;
+}
+
+
+
+/* STYLES DES BOUTONS (UNIFIÉS) */
+.btn,
+.primary-btn,
+.secondary-btn,
+.btn-primary {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+
+/* Bouton principal */
+.primary-btn,
+.btn-primary {
+    background: #c09b56;
+    /* Or doux */
+    color: #fff;
+    border: none;
+}
+
+.primary-btn:hover,
+.btn-primary:hover {
+    background: #a88346;
+    /* Or plus chaud */
+    transform: translateY(-3px);
+}
+
+/* Bouton secondaire */
+.btn-secondary,
+.secondary-btn {
+    background: transparent;
+    border: 2px solid #c09b56;
+    color: #c09b56;
+}
+
+.btn-secondary:hover,
+.secondary-btn:hover {
+    background: #c09b56;
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+/* Alignement dans les sections CTA */
+.cta-box {
+    text-align: center;
+    margin: 40px auto;
+}
+
+/* ============ ANIMATION APPARITION ============ */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: 0.8s ease-out;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+.service-card {
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 120, 255, 0.15);
+    /* ombre bleutée chic */
+}
+
+/* Apparition simple, douce (fade + micro zoom) */
+.service-card {
+  opacity: 0;
+  transform: scale(0.97);
+  animation: fadeZoom 0.6s ease-out forwards;
+}
+
+/* Délai naturel par card */
+.service-card:nth-child(1) { animation-delay: 0.1s }
+.service-card:nth-child(2) { animation-delay: 0.2s }
+.service-card:nth-child(3) { animation-delay: 0.3s }
+.service-card:nth-child(4) { animation-delay: 0.4s }
+.service-card:nth-child(5) { animation-delay: 0.5s }
+.service-card:nth-child(6) { animation-delay: 0.6s }
+.service-card:nth-child(7) { animation-delay: 0.7s }
+.service-card:nth-child(8) { animation-delay: 0.8s }
+.service-card:nth-child(9) { animation-delay: 0.9s }
+.service-card:nth-child(10) { animation-delay: 1s }
+
+@keyframes fadeZoom {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Hover dynamique, élégant */
+.service-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+}
+
+/* Apparition simple, douce (fade + micro zoom) */
+.service-card {
+    opacity: 0;
+    transform: scale(0.97);
+    animation: fadeZoom 0.6s ease-out forwards;
+}
+
+/* Délai naturel par card */
+.service-card:nth-child(1) {
+    animation-delay: 0.1s
+}
+
+.service-card:nth-child(2) {
+    animation-delay: 0.2s
+}
+
+.service-card:nth-child(3) {
+    animation-delay: 0.3s
+}
+
+.service-card:nth-child(4) {
+    animation-delay: 0.4s
+}
+
+.service-card:nth-child(5) {
+    animation-delay: 0.5s
+}
+
+.service-card:nth-child(6) {
+    animation-delay: 0.6s
+}
+
+.service-card:nth-child(7) {
+    animation-delay: 0.7s
+}
+
+.service-card:nth-child(8) {
+    animation-delay: 0.8s
+}
+
+.service-card:nth-child(9) {
+    animation-delay: 0.9s
+}
+
+.service-card:nth-child(10) {
+    animation-delay: 1s
+}
+
+@keyframes fadeZoom {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Hover dynamique, élégant */
+.service-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+}
+
+
+.service-card a.btn-detail {
+    display: inline-block;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #6b4ce6, #b383ff);
+    /* Violet premium */
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: 0.35s ease;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(109, 63, 233, 0.25);
+}
+
+/* Effet au survol */
+.service-card a.btn-detail:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 10px 25px rgba(109, 63, 233, 0.35);
+    filter: brightness(1.08);
+}
